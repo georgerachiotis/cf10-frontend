@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { UserService } from '../../shared/services/user.service';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -8,6 +9,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './step7-list-group-menu.html',
 })
 export class Step7ListGroupMenu {
+  userService = inject(UserService);
 
   menu = [
     { text: "Step2 Person Table", routerLink:'person-table-example'},
@@ -21,6 +23,11 @@ export class Step7ListGroupMenu {
     { text: "Step12 Http Client", routerLink:"http-client-service-example"},
     { text: "Step13 User Login", routerLink:"user-login-example"},
     { text: "Restricted Content", routerLink:"restricted-content-example"},
-    { text: "Step14 Google Login", routerLink: "google-user-login"}
+    { text: "Step14 Google Login", routerLink: "google-user-login"},
+    { text: "Step15 Create User", routerLink: "create-user-example"}
   ]
+
+  hasAdminRole() {
+    return this.userService.hasAdminRole()
+  }
 }
